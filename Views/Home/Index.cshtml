@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">Secure File Transfer</h1>
+    <p class="lead">A demonstration of secure file transfer with cybersecurity best practices</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-shield-lock"></i> Authentication & Authorization
+                </h5>
+                <p class="card-text">Secure user authentication with role-based access control and two-factor authentication.</p>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary">Try Authentication</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-shield-exclamation"></i> SQL Injection Protection
+                </h5>
+                <p class="card-text">Demonstration of SQL injection vulnerabilities and protections, including both basic and UNION-based attacks.</p>
+                <a asp-controller="SecurityDemo" asp-action="SqlInjection" class="btn btn-outline-primary">SQL Injection Demo</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-shield-exclamation"></i> XSS Protection
+                </h5>
+                <p class="card-text">Learn how XSS attacks work and how to implement proper input validation and output encoding to prevent them.</p>
+                <a asp-controller="SecurityDemo" asp-action="XssDemo" class="btn btn-outline-primary">XSS Demo</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-upload"></i> Secure File Upload
+                </h5>
+                <p class="card-text">Files are encrypted using AES-256 before storage and validated to prevent malicious file uploads.</p>
+                <a asp-controller="File" asp-action="Upload" class="btn btn-outline-primary">Upload Files</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-download"></i> Secure File Download
+                </h5>
+                <p class="card-text">Files are decrypted on-demand and served only to authorized users with proper access controls.</p>
+                <a asp-controller="File" asp-action="MyFiles" class="btn btn-outline-primary">Download Files</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-people"></i> User Management
+                </h5>
+                <p class="card-text">Administrative interface for managing users, roles, and permissions with proper access controls.</p>
+                <a asp-controller="Account" asp-action="TwoFactorAuthentication" class="btn btn-outline-primary">Manage Account</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h5 class="card-title">SSL/TLS Implementation</h5>
+        <p class="card-text">This application uses HTTPS with a properly configured SSL/TLS certificate to ensure secure communication.</p>
+        <ul>
+            <li>All traffic is encrypted using modern cipher suites</li>
+            <li>HTTP Strict Transport Security (HSTS) is enabled</li>
+            <li>Secure cookies with HttpOnly and Secure flags</li>
+            <li>Content Security Policy (CSP) headers</li>
+        </ul>
+    </div>
+</div>

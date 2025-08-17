@@ -1,0 +1,114 @@
+﻿@model IEnumerable<FileModel>
+@{
+    ViewData["Title"] = "My Files";
+}
+
+<h1>My Files</h1>
+<p class="lead">Files you have uploaded</p>
+
+<div class="mb-3">
+    <a asp-action="Upload" class="btn btn-primary">
+        <i class="bi bi-upload"></i> Upload New File
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> You haven't uploaded any files yet.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Size</th>
+                    <th>Uploaded</th>
+                    <th>Access</th>
+                    <th>Security</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var file in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                @{
+                                    string iconClass = "bi-file-earmark";
+                                    if (file.ContentType.StartsWith("image/")) { iconClass = "bi-file-earmark-image"; }
+                                    else if (file.ContentType.StartsWith("video/")) { iconClass = "bi-file-earmark-play"; }
+                                    else if (file.ContentType.StartsWith("audio/")) { iconClass = "bi-file-earmark-music"; }
+                                    else if (file.ContentType.Contains("pdf")) { iconClass = "bi-file-earmark-pdf"; }
+                                    else if (file.ContentType.Contains("word")) { iconClass = "bi-file-earmark-word"; }
+                                    else if (file.ContentType.Contains("excel")) { iconClass = "bi-file-earmark-excel"; }
+                                }
+                                <i class="bi @iconClass me-2"></i>
+                                <span>@file.FileName</span>
+                            </div>
+                        </td>
+                        <td>@(file.FileSize < 1024 * 1024 ? $"{file.FileSize / 1024:F1} KB" : $"{file.FileSize / (1024 * 1024):F1} MB")</td>
+                        <td>@file.UploadDate.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            @if (file.AccessLevel == "Private")
+                            {
+                                <span class="badge bg-danger">Private</span>
+                            }
+                            else if (file.AccessLevel == "Shared")
+                            {
+                                <span class="badge bg-primary">Shared</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Public</span>
+                            }
+                        </td>
+                        <td>
+                            @if (file.IsEncrypted)
+                            {
+                                <span class="badge bg-info">
+                                    <i class="bi bi-lock"></i> Encrypted
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Standard</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <a asp-action="Download" asp-route-id="@file.Id" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-download"></i> Download
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-primary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="visually-hidden">Toggle Dropdown</span>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a asp-action="Share" asp-route-id="@file.Id" class="dropdown-item">
+                                            <i class="bi bi-share"></i> Share
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li>
+                                        <form asp-action="Delete" asp-route-id="@file.Id" method="post" onsubmit="return confirm('Are you sure you want to delete this file?');">
+                                            <button type="submit" class="dropdown-item text-danger">
+                                                <i class="bi bi-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

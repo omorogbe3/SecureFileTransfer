@@ -1,0 +1,128 @@
+﻿@{
+    ViewData["Title"] = "Security Demonstrations";
+}
+
+<h1>Security Demonstrations</h1>
+<p class="lead">Learn about common web security vulnerabilities and how to prevent them</p>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="card-title">SQL Injection</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    SQL injection is a code injection technique that exploits vulnerabilities in applications that interact with databases.
+                    Attackers can insert malicious SQL statements to bypass security measures, access sensitive data, or damage the database.
+                </p>
+                <p>
+                    This demonstration shows both vulnerable and secure implementations of database queries.
+                </p>
+                <a asp-action="SqlInjection" class="btn btn-primary">SQL Injection Demo</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="card-title">Cross-Site Scripting (XSS)</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    Cross-Site Scripting (XSS) attacks occur when malicious scripts are injected into trusted websites.
+                    Attackers can use XSS to steal cookies, session tokens, or other sensitive information.
+                </p>
+                <p>
+                    This demonstration shows how XSS attacks work and how to prevent them with proper output encoding.
+                </p>
+                <a asp-action="XssDemo" class="btn btn-primary">XSS Demo</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="card-title">UNION SQL Injection</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    UNION SQL injection is a specific type of SQL injection that uses the UNION SQL operator to combine the results of two or more SELECT statements.
+                    This technique allows attackers to extract data from different database tables.
+                </p>
+                <p>
+                    This demonstration shows how UNION-based SQL injection attacks work and how to prevent them.
+                </p>
+                <a asp-action="UnionSqlInjection" class="btn btn-primary">UNION SQL Injection Demo</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="card-title">Secure Authentication</h5>
+            </div>
+            <div class="card-body">
+                <p>
+                    Secure authentication is essential for protecting user accounts and sensitive information.
+                    This application implements best practices including password hashing, account lockout, and two-factor authentication.
+                </p>
+                <p>
+                    Learn how these security measures protect against common authentication attacks like brute force, credential stuffing, and password spraying.
+                </p>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Authentication Demo</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h5 class="card-title">Security Best Practices</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6>1. Input Validation</h6>
+                <p>
+                    Always validate and sanitize user input on both client and server sides.
+                    Never trust user input and assume it could be malicious.
+                </p>
+                
+                <h6>2. Parameterized Queries</h6>
+                <p>
+                    Use parameterized queries or prepared statements for all database operations.
+                    This separates SQL code from data and prevents SQL injection.
+                </p>
+                
+                <h6>3. Output Encoding</h6>
+                <p>
+                    Encode all output to prevent XSS attacks. Use context-appropriate encoding for HTML, JavaScript, CSS, and URLs.
+                </p>
+            </div>
+            
+            <div class="col-md-6">
+                <h6>4. Secure Authentication</h6>
+                <p>
+                    Implement strong password policies, account lockout, and multi-factor authentication.
+                    Store passwords using secure hashing algorithms with salt.
+                </p>
+                
+                <h6>5. HTTPS Everywhere</h6>
+                <p>
+                    Use HTTPS for all communications to encrypt data in transit.
+                    Implement HTTP Strict Transport Security (HSTS) to prevent downgrade attacks.
+                </p>
+                
+                <h6>6. Principle of Least Privilege</h6>
+                <p>
+                    Grant the minimum level of access necessary for users and processes to perform their functions.
+                    Regularly review and update access controls.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

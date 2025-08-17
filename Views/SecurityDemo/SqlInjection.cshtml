@@ -1,0 +1,137 @@
+﻿@model XssDemoViewModel
+@{
+    ViewData["Title"] = "XSS Demo";
+}
+
+<h1>Cross-Site Scripting (XSS) Demonstration</h1>
+<p class="lead">Learn how XSS attacks work and how to prevent them</p>
+
+<div class="alert alert-info">
+    <i class="bi bi-info-circle"></i>
+    XSS attacks occur when untrusted data is included in a web page without proper validation or escaping.
+    Try entering: <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> or <code>&lt;img src='x' onerror='alert("XSS")' /&gt;</code>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-shield-check"></i> Secure Implementation
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Properly escapes HTML to prevent XSS attacks</p>
+                
+                <form asp-action="AddSecureComment" method="post">
+                    <div class="mb-3">
+                        <label asp-for="NewComment" class="form-label">Add a comment</label>
+                        <textarea asp-for="NewComment" class="form-control" rows="3" placeholder="Enter your comment"></textarea>
+                        <span asp-validation-for="NewComment" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Post Comment</button>
+                </form>
+                
+                <hr />
+                
+                <h6>Comments</h6>
+                <div class="mt-3">
+                    @if (Model?.SecureComments != null && Model.SecureComments.Any())
+                    {
+                        foreach (var comment in Model.SecureComments)
+                        {
+                            <div class="bg-light p-2 rounded mb-2">
+                                @comment
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted">No comments yet.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-danger text-white">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-shield-exclamation"></i> Vulnerable Implementation
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Renders HTML without escaping, vulnerable to XSS</p>
+                
+                <form asp-action="AddVulnerableComment" method="post">
+                    <div class="mb-3">
+                        <label asp-for="NewComment" class="form-label">Add a comment</label>
+                        <textarea asp-for="NewComment" class="form-control" rows="3" placeholder="Enter your comment"></textarea>
+                        <span asp-validation-for="NewComment" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-danger">Post Comment</button>
+                </form>
+                
+                <hr />
+                
+                <h6>Comments</h6>
+                <div class="mt-3">
+                    @if (Model?.VulnerableComments != null && Model.VulnerableComments.Any())
+                    {
+                        foreach (var comment in Model.VulnerableComments)
+                        {
+                            <div class="bg-light p-2 rounded mb-2">
+                                @Html.Raw(comment)
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted">No comments yet.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h5 class="card-title mb-0">How to Prevent XSS Attacks</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6>1. Output Encoding</h6>
+                <p class="small">Always encode user-generated content before rendering it in HTML, JavaScript, CSS, or URLs.</p>
+                <pre class="bg-light p-2 rounded"><code>// In ASP.NET Core, use HtmlEncoder
+string encodedContent = _htmlEncoder.Encode(userContent);
+
+// In Razor views, @automatically HTML encodes
+@userContent</code></pre>
+                
+                <h6 class="mt-3">2. Content Security Policy (CSP)</h6>
+                <p class="small">Implement CSP headers to restrict which sources can execute scripts on your page.</p>
+                <pre class="bg-light p-2 rounded"><code>Content-Security-Policy: default-src 'self'</code></pre>
+            </div>
+            
+            <div class="col-md-6">
+                <h6>3. Input Validation</h6>
+                <p class="small">Validate user input on both client and server sides.</p>
+                
+                <h6 class="mt-3">4. Use Modern Frameworks</h6>
+                <p class="small">Modern frameworks like ASP.NET Core automatically escape content by default.</p>
+                
+                <h6 class="mt-3">5. Avoid Raw HTML</h6>
+                <p class="small">In ASP.NET Core, avoid using Html.Raw() unless absolutely necessary and with trusted content.</p>
+                <pre class="bg-light p-2 rounded"><code>// Dangerous - only use with trusted content
+@Html.Raw(userContent)</code></pre>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

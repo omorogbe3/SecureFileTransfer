@@ -1,0 +1,73 @@
+﻿@model IEnumerable<FileModel>
+@{
+    ViewData["Title"] = "Shared Files";
+}
+
+<h1>Shared Files</h1>
+<p class="lead">Files shared with you by other users</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No files have been shared with you yet.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Size</th>
+                    <th>Uploaded</th>
+                    <th>Owner</th>
+                    <th>Security</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var file in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                @{
+                                    string iconClass = "bi-file-earmark";
+                                    if (file.ContentType.StartsWith("image/")) { iconClass = "bi-file-earmark-image"; }
+                                    else if (file.ContentType.StartsWith("video/")) { iconClass = "bi-file-earmark-play"; }
+                                    else if (file.ContentType.StartsWith("audio/")) { iconClass = "bi-file-earmark-music"; }
+                                    else if (file.ContentType.Contains("pdf")) { iconClass = "bi-file-earmark-pdf"; }
+                                    else if (file.ContentType.Contains("word")) { iconClass = "bi-file-earmark-word"; }
+                                    else if (file.ContentType.Contains("excel")) { iconClass = "bi-file-earmark-excel"; }
+                                }
+                                <i class="bi @iconClass me-2"></i>
+                                <span>@file.FileName</span>
+                            </div>
+                        </td>
+                        <td>@(file.FileSize < 1024 * 1024 ? $"{file.FileSize / 1024:F1} KB" : $"{file.FileSize / (1024 * 1024):F1} MB")</td>
+                        <td>@file.UploadDate.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@(file.Owner?.Email ?? "Unknown")</td>
+                        <td>
+                            @if (file.IsEncrypted)
+                            {
+                                <span class="badge bg-info">
+                                    <i class="bi bi-lock"></i> Encrypted
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Standard</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-action="Download" asp-route-id="@file.Id" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-download"></i> Download
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

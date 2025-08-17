@@ -1,0 +1,82 @@
+﻿@model TwoFactorAuthenticationViewModel
+@{
+    ViewData["Title"] = "Two-Factor Authentication";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">Two-Factor Authentication Status</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.Is2faEnabled)
+                {
+                    <div class="alert alert-success">
+                        <i class="bi bi-shield-check"></i> Two-factor authentication is enabled.
+                    </div>
+
+                    <p>Recovery codes: <strong>@Model.RecoveryCodesLeft</strong> left</p>
+
+                    <form asp-action="GenerateRecoveryCodes" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-primary">Generate New Recovery Codes</button>
+                    </form>
+
+                    <form asp-action="Disable2fa" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to disable two-factor authentication?');">
+                            Disable 2FA
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-shield-exclamation"></i> Two-factor authentication is not enabled.
+                    </div>
+
+                    @if (Model.HasAuthenticator)
+                    {
+                        <form asp-action="EnableAuthenticator" method="get">
+                            <button type="submit" class="btn btn-primary">Enable Two-Factor Authentication</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-action="EnableAuthenticator" class="btn btn-primary">Setup Authenticator App</a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">Security Recommendations</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <i class="bi bi-shield-lock"></i> Use a strong, unique password
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-shield-check"></i> Enable two-factor authentication
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-key"></i> Store recovery codes in a safe place
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-clock-history"></i> Change your password regularly
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

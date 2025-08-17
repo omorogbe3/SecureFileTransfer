@@ -1,0 +1,77 @@
+﻿@model UploadFileViewModel
+@{
+    ViewData["Title"] = "Upload File";
+}
+
+<h1>Secure File Upload</h1>
+<p class="lead">Upload files with encryption and proper validation</p>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-upload"></i> Upload File
+                </h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Upload" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="File" class="form-label"></label>
+                        <input asp-for="File" type="file" class="form-control" />
+                        <span asp-validation-for="File" class="text-danger"></span>
+                        <div class="form-text">Maximum file size: 50MB</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="AccessLevel" class="form-label"></label>
+                        <select asp-for="AccessLevel" class="form-select">
+                            <option value="Private">Private (Only you)</option>
+                            <option value="Shared">Shared (Specific users)</option>
+                            <option value="Public">Public (Anyone with link)</option>
+                        </select>
+                        <span asp-validation-for="AccessLevel" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input asp-for="Encrypt" class="form-check-input" />
+                        <label asp-for="Encrypt" class="form-check-label">
+                            <i class="bi bi-lock"></i> Encrypt file
+                        </label>
+                        <div class="form-text">Files are encrypted using AES-256 encryption</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Upload File</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Secure File Upload Implementation</h5>
+            </div>
+            <div class="card-body">
+                <h6>Security Measures</h6>
+                <ul class="small">
+                    <li>File size validation to prevent DoS attacks</li>
+                    <li>File type validation to block dangerous file types</li>
+                    <li>Content validation to detect malicious files</li>
+                    <li>File encryption using AES-256</li>
+                    <li>Secure storage with proper access controls</li>
+                    <li>Anti-virus scanning (server-side)</li>
+                    <li>Unique file names to prevent overwriting</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
